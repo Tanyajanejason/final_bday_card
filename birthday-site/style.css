@@ -1,0 +1,819 @@
+/* ==========================================================
+   ROOT VARIABLES — central place to tweak the theme palette
+   ========================================================== */
+:root {
+  /* ---- Pastel palette (from moodboard) ---- */
+  --color-bg: #f5f4ea;          /* warm cream page background */
+  --color-bg-alt: #fbeede;      /* soft peach, used in gradient */
+  --color-blush: #f8cdd2;       /* blush pink */
+  --color-peach: #f4d6b9;       /* soft peach */
+  --color-butter: #fbe79f;      /* butter yellow */
+  --color-lavender: #dccdec;    /* lavender */
+  --color-sky: #b8def0;         /* sky blue */
+  --color-mint: #c9dcb3;        /* mind cream / sage green */
+
+  --color-primary: #f4a6b3;     /* blush pink, deepened for buttons */
+  --color-primary-dark: #ec8a9c;
+  --color-secondary: #fbe79f;   /* butter yellow accent */
+
+  --color-text: #4a3f4d;        /* soft dark plum, easy to read on cream */
+  --color-text-muted: #8a7f8e;
+
+  --radius: 16px;
+  --transition-speed: 0.6s;
+
+  /* ---- Whimsical typography ---- */
+  --font-display: 'Baloo 2', system-ui, sans-serif;   /* bouncy, playful headings */
+  --font-script: 'Caveat', cursive;                    /* handwritten-feel accents */
+  --font-lathusca: 'Awesome Lathusca', 'Palatino Linotype', serif; /* section 1 display title */
+}
+
+/* ==========================================================
+   RESET / BASE
+   ========================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden; /* sections handle their own scroll if needed */
+}
+
+body {
+  font-family: var(--font-main);
+  background: linear-gradient(160deg, var(--color-bg), var(--color-bg-alt));
+  color: var(--color-text);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+/* ==========================================================
+   APP / SECTION LAYOUT
+   Each section is a fullscreen flex container, stacked via
+   absolute positioning. Active section fades + slides in.
+   ========================================================== */
+#app {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh; /* better mobile viewport handling */
+}
+
+.section {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(24px) scale(0.98);
+  pointer-events: none;
+
+  transition:
+    opacity var(--transition-speed) ease,
+    transform var(--transition-speed) ease,
+    visibility 0s linear var(--transition-speed);
+
+  overflow-y: auto;
+}
+
+.section--active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  transition:
+    opacity var(--transition-speed) ease,
+    transform var(--transition-speed) ease,
+    visibility 0s linear 0s;
+}
+
+.section__content {
+  max-width: 640px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: floatIn 0.8s ease both;
+}
+
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================
+   TYPOGRAPHY
+   ========================================================== */
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 0 rgba(255,255,255,0.6);
+}
+
+.title--big {
+  font-size: clamp(2.4rem, 8vw, 4.2rem);
+}
+
+.subtitle {
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+  color: var(--color-text-muted);
+}
+
+.hint {
+  font-family: var(--font-script);
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+  opacity: 0.9;
+}
+
+/* ==========================================================
+   BUTTONS
+   ========================================================== */
+.btn {
+  font-family: var(--font-display);
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(244, 166, 179, 0.5);
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+}
+
+.btn--secondary {
+  background: var(--color-sky);
+  color: var(--color-text);
+  border: 2px solid #fff;
+}
+
+.btn--ghost {
+  background: rgba(255,255,255,0.6);
+  color: var(--color-text);
+  border: 2px solid var(--color-lavender);
+}
+
+.btn--ghost:hover {
+  background: #fff;
+}
+
+/* ==========================================================
+   SECTION 1: GIFT BOX (image version)
+   Button loses fixed dimensions so the image can breathe.
+   The bobbing animation is kept on the wrapper.
+   ========================================================== */
+.gift-box {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  animation: bob 2.4s ease-in-out infinite;
+  transition: transform 0.25s ease, filter 0.25s ease;
+  max-width: min(320px, 70vw);
+  width: 100%;
+}
+
+.gift-box:hover {
+  transform: scale(1.03) rotate(-1deg);
+  filter: drop-shadow(0 12px 24px rgba(244, 166, 179, 0.55));
+}
+
+/* Freeze the bob on click so the confetti stars */
+.gift-box.clicked {
+  animation: none;
+  transform: scale(1.06);
+}
+
+.gift-box__image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  pointer-events: none; /* clicks go to the button, not the img */
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+/* ----------------------------------------------------------
+   BURST CONFETTI STAGE (fullscreen overlay, section 1 only)
+   Sits above everything, pointer-events:none so it doesn't block
+   ---------------------------------------------------------- */
+.burst-stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999; /* above everything, including section transitions */
+  overflow: hidden;
+}
+
+/* Individual confetti pieces */
+.burst-piece {
+  position: absolute;
+  opacity: 1;
+  animation: burst-fall linear forwards;
+  will-change: transform;
+}
+
+@keyframes burst-fall {
+  0% {
+    transform: translateY(0) rotate(0deg) scaleX(1);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(115vh) rotate(800deg) scaleX(0.7);
+    opacity: 0;
+  }
+}
+
+/* Awesome Lathusca title — used only on the gift opening section */
+.title--lathusca {
+  font-family: var(--font-lathusca);
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #7aab96;
+  text-shadow: none;
+  line-height: 1.1;
+}
+
+/* Gift section: constrained width so nothing feels overwhelming */
+#section-gift .section__content {
+  max-width: 400px;
+  gap: 10px;
+}
+/* ==========================================================
+   SECTION 2: BIRTHDAY REVEAL — three-layer composite
+   Layout stack (all centred):
+     1. hbd_text.png   — title
+     2. .bday-scene    — star + face overlaid
+     3. sparkles layer — absolute, covers whole content area
+     4. continue btn
+   ========================================================== */
+
+/* ==========================================================
+   SECTION 2: BIRTHDAY REVEAL — spacing redesign
+   ──────────────────────────────────────────────────────────
+   Layout model (outer → inner):
+
+   .section (fullscreen flex, centres .section__content)
+     └─ .bday-content          flex column, centres whole composition
+          ├─ .bday-composition  flex column, title + scene as one unit
+          │    ├─ [title layer]     Happy Birthday image
+          │    └─ [scene layer]     star + bouncing face
+          ├─ [sparkles]            absolute, covers .bday-content
+          └─ [button layer]        Continue →
+
+   Gap strategy:
+     • .bday-composition uses row-gap: clamp(24px, 6vh, 96px)
+       → grows with viewport height, caps at 96 px so it never
+         feels disconnected on tall screens.
+     • .bday-content uses row-gap: clamp(16px, 3vh, 32px)
+       → looser gap between the composition block and the button.
+     • No fixed margins or px offsets anywhere in the layout.
+   ========================================================== */
+
+/* ==========================================================
+   SECTION 2: BIRTHDAY REVEAL — balanced hero layout
+   ──────────────────────────────────────────────────────────
+   The entire composition (title + illustration + button) is
+   treated as one hero unit that occupies 60–70 % of the
+   viewport height, centred in the fullscreen section.
+
+   Layout tree:
+     .section              → fullscreen flex, centres .bday-content
+       .bday-content       → the hero unit; fixed to 65vh tall max
+         .bday-composition → title + scene, flex column, fills space
+           [title layer]
+           [scene layer]
+         [sparkles]        → absolute overlay, no flow impact
+         [button layer]    → sits below composition
+   ========================================================== */
+
+/* Hero unit: constrained height so content never sprawls */
+.bday-content {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+
+  /* 65 vh on tall screens; shrink gracefully on short ones */
+  height: clamp(380px, 65vh, 680px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Overrides the base .section__content gap: 20px */
+  gap: clamp(12px, 2.5vh, 28px);
+}
+
+/* Title + scene as one cohesive visual unit */
+.bday-composition {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* This single gap controls the title-to-illustration distance.
+     ~24 px feels close enough to read as one composition. */
+  gap: clamp(12px, 2.4vh, 24px);
+  width: 100%;
+}
+
+/* ---- Pop-in base: invisible until JS adds --animate class ---- */
+.bday-layer {
+  opacity: 0;
+  transform: scale(0.72) translateY(10px);
+}
+
+.bday-layer--animate {
+  animation: bdayPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes bdayPop {
+  0%   { opacity: 0; transform: scale(0.65) translateY(14px); }
+  65%  { opacity: 1; transform: scale(1.05) translateY(-4px); }
+  100% { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+
+/* ---- Happy Birthday title image ---- */
+.bday-title-img {
+  width: min(340px, 88vw);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ---- Scene: star sits behind, face sits on top ---- */
+.bday-scene {
+  position: relative;
+  width: min(320px, 80vw);
+  margin: 0 auto;
+  aspect-ratio: 277 / 236;
+}
+
+.bday-star {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.bday-face {
+  position: absolute;
+  /* Star image: face-hole is roughly centred, slightly below mid */
+  width: 52%;                   /* face takes ~52% of star width  */
+  left: 50%;
+  top:  50%;
+  transform: translate(-50%, -44%); /* nudge up into star centre */
+
+  /* Continuous soft bounce — starts once the pop-in finishes */
+  animation:
+    bdayBounce 2s ease-in-out infinite;
+  animation-delay: 0.95s;       /* starts after pop-in completes  */
+}
+
+@keyframes bdayBounce {
+  0%,  100% { transform: translate(-50%, -44%);          }
+  45%        { transform: translate(-50%, calc(-44% - 10px)); }
+}
+
+/* ---- Sparkle layer ---- */
+.bday-layer--sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sparkle {
+  position: absolute;
+  left: var(--sx, 50%);
+  top:  var(--sy, 50%);
+  font-size: clamp(0.85rem, 2vw, 1.2rem);
+  color: var(--color-primary);
+  opacity: 0;
+  animation:
+    sparkleFade  2.6s ease-in-out infinite var(--sd, 0s),
+    sparkleFloat 3.2s ease-in-out infinite var(--sd, 0s);
+}
+
+@keyframes sparkleFade {
+  0%, 100% { opacity: 0;    transform: scale(0.5); }
+  50%       { opacity: 0.85; transform: scale(1.2); }
+}
+
+@keyframes sparkleFloat {
+  0%, 100% { margin-top: 0;    }
+  50%       { margin-top: -7px; }
+}
+
+/* ==========================================================
+   SECTION 3: PHOTO COLLAGE — fullscreen individual-element stage
+   ──────────────────────────────────────────────────────────────
+   FIX: All animations live under .collage-stage.collage--play
+   so they ONLY fire when JS adds that class. This prevents
+   the shorthand from resetting fill-mode/play-state on load.
+   ========================================================== */
+
+/* ── Override section defaults so stage is truly fullscreen ── */
+#section-collage {
+  padding: 0;
+  overflow: hidden;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+/* ── Fullscreen scrapbook canvas ── */
+.collage-stage {
+  position: absolute;
+  inset: 0;
+  background: #FFF8F4;
+  overflow: hidden;
+}
+
+/* ── Every element starts invisible; no animation until .collage--play ── */
+.c-el {
+  position: absolute;
+  opacity: 0;
+}
+
+/* ── Photo elements ── */
+.c-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+.c-photo:hover img {
+  transform: scale(1.05) rotate(1deg);
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,0.22));
+}
+
+/* ── Sticker / label (transparent bg, natural aspect ratio) ── */
+.c-sticker { line-height: 0; }
+.c-sticker img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1);
+}
+.c-sticker:hover img { transform: scale(1.12) rotate(-4deg); }
+
+/* ── KUKUMONROCKS title ── */
+.c-title {
+  font-family: 'Press Start 2P', monospace;
+  color: #F5A4C7;
+  font-size: clamp(0.8rem, 3.8vw, 3rem);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  line-height: 1;
+  text-shadow: 3px 3px 0 rgba(245,164,199,0.22);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── CSS-made pink labels (Clock it, ???) ── */
+.c-lp {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28em 0.65em;
+  background: #FFD6E8;
+  border: 2px solid #F5A4C7;
+  border-radius: 4px;
+  font-family: 'Inter', Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.45rem, 1.05vw, 0.82rem);
+  color: #b84f7e;
+  white-space: nowrap;
+  box-shadow: 2px 3px 0 rgba(245,164,199,0.4);
+  cursor: default;
+  transition: transform 0.2s ease;
+}
+.c-lp:hover { transform: rotate(-3deg) scale(1.1); }
+
+/* ── Continue button floats at bottom-centre ── */
+.collage-btn {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  opacity: 0;
+}
+
+/* ══════════════════════════════════════════════════════════
+   ENTRANCE KEYFRAMES
+   ══════════════════════════════════════════════════════════ */
+@keyframes cSlideLeft  { from{opacity:0;transform:translateX(-60px) scale(0.92)} to{opacity:1;transform:none} }
+@keyframes cSlideRight { from{opacity:0;transform:translateX(60px)  scale(0.92)} to{opacity:1;transform:none} }
+@keyframes cSlideDown  { from{opacity:0;transform:translateY(-50px) scale(0.94)} to{opacity:1;transform:none} }
+@keyframes cSlideUp    { from{opacity:0;transform:translateY(50px)  scale(0.94)} to{opacity:1;transform:none} }
+@keyframes cFadeScale  { from{opacity:0;transform:scale(0.78)} 70%{transform:scale(1.04)} to{opacity:1;transform:scale(1)} }
+@keyframes cRotateIn   { from{opacity:0;transform:rotate(-14deg) scale(0.82)} to{opacity:1;transform:none} }
+@keyframes cRotateCW   { from{opacity:0;transform:rotate(12deg)  scale(0.82)} to{opacity:1;transform:none} }
+@keyframes cPaperDrop  { from{opacity:0;transform:translateY(-30px) rotate(-4deg) scale(0.9)} 65%{transform:rotate(1deg) scale(1.02)} to{opacity:1;transform:none} }
+@keyframes cBounce     { from{opacity:0;transform:scale(0.5)} 55%{transform:scale(1.1)} 75%{transform:scale(0.95)} to{opacity:1;transform:scale(1)} }
+@keyframes cFadeUp     { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+@keyframes cFadeIn     { from{opacity:0} to{opacity:1} }
+@keyframes cPopSpin    { from{opacity:0;transform:rotate(20deg) scale(0.6)} 70%{transform:rotate(-3deg) scale(1.06)} to{opacity:1;transform:none} }
+
+/* ══════════════════════════════════════════════════════════
+   ANIMATIONS — only active under .collage--play
+   fill-mode:both keeps element at final state (opacity:1)
+   after the animation completes.
+   Removing + re-adding .collage--play restarts the sequence.
+   ══════════════════════════════════════════════════════════ */
+.collage-stage.collage--play .c-greenpaper    { animation: cFadeScale  0.60s cubic-bezier(0.34,1.35,0.64,1) 0.00s both; }
+.collage-stage.collage--play .c-group         { animation: cSlideLeft  0.62s cubic-bezier(0.34,1.35,0.64,1) 0.12s both; }
+.collage-stage.collage--play .c-crown-girl    { animation: cSlideRight 0.60s cubic-bezier(0.34,1.35,0.64,1) 0.24s both; }
+.collage-stage.collage--play .c-crown-sticker { animation: cPaperDrop  0.50s ease                           0.34s both; }
+.collage-stage.collage--play .c-title         { animation: cSlideDown  0.65s cubic-bezier(0.22,1,0.36,1)    0.42s both; }
+.collage-stage.collage--play .c-bear          { animation: cRotateIn   0.52s cubic-bezier(0.34,1.35,0.64,1) 0.52s both; }
+.collage-stage.collage--play .c-cake          { animation: cPaperDrop  0.55s ease                           0.60s both; }
+.collage-stage.collage--play .c-dancing       { animation: cSlideRight 0.62s cubic-bezier(0.34,1.35,0.64,1) 0.70s both; }
+.collage-stage.collage--play .c-twogirls      { animation: cSlideLeft  0.62s cubic-bezier(0.34,1.35,0.64,1) 0.80s both; }
+.collage-stage.collage--play .c-hijab         { animation: cSlideLeft  0.55s cubic-bezier(0.34,1.35,0.64,1) 0.90s both; }
+.collage-stage.collage--play .c-clockit       { animation: cBounce     0.48s ease                           0.98s both; }
+.collage-stage.collage--play .c-vintage       { animation: cPaperDrop  0.48s ease                           1.05s both; }
+.collage-stage.collage--play .c-cutie-lbl     { animation: cBounce     0.44s ease                           1.12s both; }
+.collage-stage.collage--play .c-yellow        { animation: cSlideRight 0.58s cubic-bezier(0.34,1.35,0.64,1) 1.18s both; }
+.collage-stage.collage--play .c-sheep         { animation: cBounce     0.50s ease                           1.26s both; }
+.collage-stage.collage--play .c-attitude      { animation: cFadeIn     0.44s ease                           1.34s both; }
+.collage-stage.collage--play .c-posing        { animation: cSlideUp    0.52s cubic-bezier(0.34,1.35,0.64,1) 1.42s both; }
+.collage-stage.collage--play .c-camera        { animation: cRotateCW   0.52s cubic-bezier(0.34,1.35,0.64,1) 1.52s both; }
+.collage-stage.collage--play .c-word-tiles    { animation: cFadeUp     0.50s ease                           1.62s both; }
+.collage-stage.collage--play .c-baddie-lbl    { animation: cBounce     0.44s ease                           1.74s both; }
+.collage-stage.collage--play .c-cc            { animation: cPopSpin    0.55s cubic-bezier(0.34,1.35,0.64,1) 1.84s both; }
+.collage-stage.collage--play .c-qqq           { animation: cBounce     0.44s ease                           1.96s both; }
+.collage-stage.collage--play .collage-btn     { animation: cFadeUp     0.50s ease                           2.20s both; }
+
+/* ==========================================================
+   SECTION 4: PRANK YES/NO QUIZ
+   ──────────────────────────────────────────────────────────
+   .quiz-content       outer flex column
+   .quiz-stage         arena; No floats freely via JS transform
+   .quiz-btn--no       JS moves via transform, not left/top
+   .quiz-message--pop  class toggled by JS to replay keyframe
+   .quiz-finale--visible class toggled by JS to reveal finale
+   ========================================================== */
+
+.quiz-content {
+  gap: 8px;
+}
+
+.quiz-question {
+  margin-bottom: 6px;
+}
+
+/* ── Arena ── */
+.quiz-stage {
+  position: relative;
+  /* Wide enough for No to escape left and right freely */
+  width: min(680px, 92vw);
+  /* Tall enough that No can dodge above and below Yes */
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Shared base ── */
+.quiz-btn {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 14px 32px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+
+/* ── Yes: normal flow, centred ── */
+.quiz-btn--yes {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(244, 166, 179, 0.45);
+  position: relative;
+  z-index: 2;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quiz-btn--yes:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 10px 28px rgba(244, 166, 179, 0.55);
+}
+
+/* ── No: absolute + JS moves it via transform ── */
+.quiz-btn--no {
+  background: var(--color-lavender);
+  color: var(--color-text);
+  box-shadow: 0 4px 14px rgba(220, 205, 236, 0.5);
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  /* JS overrides transform each escape */
+  transition: transform 0.15s ease;
+  z-index: 2;
+}
+
+/* ── Tease message ── */
+.quiz-message {
+  font-family: var(--font-script);
+  font-size: 1.25rem;
+  color: var(--color-text-muted);
+  min-height: 2rem;
+  text-align: center;
+  opacity: 0;
+}
+
+.quiz-message--pop {
+  opacity: 1;
+  animation: msgPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes msgPop {
+  from { opacity: 0; transform: translateY(6px) scale(0.92); }
+  to   { opacity: 1; transform: translateY(0)   scale(1);    }
+}
+
+/* ── Finale panel ── */
+.quiz-finale {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  opacity: 0;
+  transform: scale(0.88) translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.quiz-finale--visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+}
+
+.quiz-finale__label {
+  font-family: var(--font-script);
+  font-size: 1.15rem;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.quiz-finale__btns {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Finale Yes */
+.quiz-btn--finale {
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 1.15rem;
+  padding: 16px 38px;
+  box-shadow: 0 8px 24px rgba(244, 166, 179, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quiz-btn--finale:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 12px 28px rgba(244, 166, 179, 0.55);
+}
+
+/* Ghost No replacement — decorative only */
+.quiz-btn--finale-soft {
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 6px 16px;
+  box-shadow: none;
+  cursor: default;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+
+/* ==========================================================
+   SECTION 5: LETTER
+   ========================================================== */
+.letter {
+  background: rgba(255,255,255,0.65);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: var(--radius);
+  padding: 28px;
+  max-height: 50vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+.letter__text {
+  font-family: var(--font-script);
+  font-size: 1.5rem;
+  line-height: 1.7;
+  text-align: left;
+  color: var(--color-text);
+}
+
+
+/* ==========================================================
+   NAV DOTS
+   ========================================================== */
+.nav-dots {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.nav-dots__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.15);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.nav-dots__dot.is-active {
+  background: var(--color-primary);
+  transform: scale(1.3);
+}
+
+/* ==========================================================
+   RESPONSIVE TWEAKS
+   ========================================================== */
+@media (max-width: 600px) {
+  .section { padding: 16px; }
+  .letter { padding: 18px; }
+  .gift-box { width: 110px; height: 110px; font-size: 2.6rem; }
+}
+
+/* ==========================================================
+   SECTION 6: GOODBYE PAGE
+   ========================================================== */
+.bye-content {
+  gap: 18px;
+  text-align: center;
+}
+
+.bye-line {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  color: var(--color-text);
+}
+
+.bye-line--small {
+  font-size: clamp(0.9rem, 2.2vw, 1.2rem);
+  color: var(--color-text-muted);
+}
+
+.bye-sig {
+  font-family: var(--font-script);
+  font-size: clamp(1.3rem, 3.5vw, 2rem);
+  color: var(--color-primary);
+  margin-top: 4px;
+}

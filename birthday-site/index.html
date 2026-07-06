@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday!</title>
+  <!-- Whimsical font pairing: Baloo 2 (bouncy headings), Caveat (handwritten accents), Quicksand (rounded body) -->
+  <!-- Awesome Lathusca: loaded via cdnfonts (free). Falls back to a similar serif if unavailable) -->
+  <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/awesome-lathusca" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Caveat:wght@500;600;700&family=Quicksand:wght@400;500;600;700&family=Press+Start+2P&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ======================================================
+       APP CONTAINER
+       All sections live here. Only one section is "active"
+       (visible) at a time, controlled by JS via the
+       .section--active class. This gives us fullscreen
+       "pages" without actually navigating between HTML files.
+  ======================================================= -->
+  <div id="app">
+
+    <!-- ================= SECTION 1: GIFT BOX ================= -->
+    <section id="section-gift" class="section section--active" data-section="gift">
+      <div class="section__content">
+        <!-- Title using Awesome Lathusca font -->
+        <h1 class="title title--lathusca">A Surprise For You</h1>
+
+        <!-- Gift box: real image, bobbing animation lives on .gift-box wrapper -->
+        <button id="giftBox" class="gift-box" aria-label="Open your gift">
+          <img src="gift_box.png" alt="A beautifully wrapped pink gift box with cream ribbon" class="gift-box__image" />
+        </button>
+
+        <p class="hint">click the gift to open ✨</p>
+
+
+      </div>
+    </section>
+
+    <!-- ================= SECTION 2: BIRTHDAY REVEAL ================= -->
+    <!--
+      Three separate images composited in CSS:
+        1. hbd_text.png  — "Happy Birthday" ransom-note title  (pops in first)
+        2. hbd_star.png  — striped star + cupcake + balloon     (pops in second)
+        3. hbd_face.png  — face with party hat                  (pops in third, bounces continuously)
+      Sparkle ✦ glyphs float around the scene as before.
+    -->
+    <section id="section-bday" class="section" data-section="bday">
+      <div class="section__content bday-content">
+
+        <!-- Composition wrapper: title + scene share one flex column
+             so their gap is controlled independently from the button gap -->
+        <div class="bday-composition">
+
+        <!-- Layer 1: Happy Birthday text title -->
+        <div class="bday-layer" style="--delay: 0.05s">
+          <img src="hbd_text.png" alt="Happy Birthday" class="bday-title-img" />
+        </div>
+
+        <!-- Layer 2: Composite scene — star behind, face on top -->
+        <div class="bday-layer bday-scene" style="--delay: 0.35s">
+          <img src="hbd_star.png" alt="" class="bday-star" aria-hidden="true" />
+          <!-- Face with party hat — gets its own continuous bounce animation -->
+          <img src="hbd_face.png" alt="Birthday girl with party hat" class="bday-face" />
+        </div>
+
+        </div><!-- /.bday-composition -->
+
+        <!-- Layer 3: floating sparkle ✦ glyphs -->
+        <div class="bday-layer bday-layer--sparkles" style="--delay: 0.6s" aria-hidden="true">
+          <span class="sparkle" style="--sx:8%; --sy:12%;--sd:0.0s">✦</span>
+          <span class="sparkle" style="--sx:88%;--sy:8%; --sd:0.3s">✦</span>
+          <span class="sparkle" style="--sx:4%; --sy:78%;--sd:0.6s">✦</span>
+          <span class="sparkle" style="--sx:91%;--sy:72%;--sd:0.2s">✦</span>
+          <span class="sparkle" style="--sx:48%;--sy:3%; --sd:0.4s">✦</span>
+          <span class="sparkle" style="--sx:18%;--sy:94%;--sd:0.1s">✦</span>
+          <span class="sparkle" style="--sx:76%;--sy:90%;--sd:0.5s">✦</span>
+          <span class="sparkle" style="--sx:55%;--sy:96%;--sd:0.7s">✦</span>
+        </div>
+
+        <!-- Layer 4: continue button — pops in last -->
+        <div class="bday-layer" style="--delay: 0.85s">
+          <button class="btn btn--primary" data-goto="collage">Continue →</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SECTION 3: PHOTO COLLAGE ================= -->
+    <!--
+      Every asset appears exactly once as its own positioned element.
+      Coordinates are % of the fullscreen stage (≈ 1366×768 reference).
+      Animations paused until JS adds .collage--play to #collageStage.
+    -->
+    <section id="section-collage" class="section" data-section="collage">
+
+      <div class="collage-stage" id="collageStage">
+
+        <!-- ─── LAYER 1 · Green tiled paper (lowest) ─── -->
+        <div class="c-el c-photo c-greenpaper" style="left:28.1%;top:28.4%;width:34.6%;height:50%;z-index:1">
+          <img src="collage/greenpaper.png" alt="">
+        </div>
+
+        <!-- ─── LAYER 2 · Background photos ─── -->
+        <div class="c-el c-photo c-group"     style="left:7.2%;top:10.2%;width:24.5%;height:21.1%;z-index:2">
+          <img src="collage/group.png" alt="Friends">
+        </div>
+        <div class="c-el c-photo c-hijab"     style="left:5.9%;top:32.3%;width:9%;height:23.7%;z-index:2">
+          <img src="collage/hijab.png" alt="">
+        </div>
+        <div class="c-el c-photo c-vintage"   style="left:14.6%;top:46.9%;width:7.2%;height:14.3%;z-index:2">
+          <img src="collage/vintage.png" alt="">
+        </div>
+        <div class="c-el c-photo c-crown-girl" style="left:78.2%;top:3.7%;width:15.7%;height:32%;z-index:2">
+          <img src="collage/crown_girl.png" alt="">
+        </div>
+        <div class="c-el c-photo c-yellow"    style="left:83.5%;top:37.5%;width:11.2%;height:26.3%;z-index:2">
+          <img src="collage/yellow.png" alt="">
+        </div>
+        <div class="c-el c-photo c-attitude"  style="left:77.9%;top:54.2%;width:9.7%;height:12.8%;z-index:2">
+          <img src="collage/attitude.png" alt="">
+        </div>
+
+        <!-- ─── LAYER 3 · Foreground photos (on green paper) ─── -->
+        <div class="c-el c-photo c-twogirls"  style="left:28.3%;top:44%;width:24.5%;height:25.3%;z-index:3">
+          <img src="collage/twogirls.png" alt="Two friends">
+        </div>
+        <div class="c-el c-photo c-dancing"   style="left:52.7%;top:27.3%;width:16%;height:40.9%;z-index:3">
+          <img src="collage/dancing.png" alt="">
+        </div>
+        <div class="c-el c-photo c-posing"    style="left:57.8%;top:66.7%;width:10.8%;height:21.9%;z-index:3">
+          <img src="collage/posing.png" alt="">
+        </div>
+
+        <!-- ─── LAYER 4 · Stickers ─── -->
+        <div class="c-el c-sticker c-bear"    style="left:3.2%;top:3.6%;width:9.5%;z-index:5">
+          <img src="collage/bear.png" alt="Bear sticker">
+        </div>
+        <div class="c-el c-sticker c-camera"  style="left:5.3%;top:74.5%;width:13%;z-index:5">
+          <img src="collage/camera.png" alt="Camera sticker">
+        </div>
+        <div class="c-el c-sticker c-cake"    style="left:39.4%;top:16.5%;width:10.4%;z-index:5">
+          <img src="collage/cake.png" alt="Birthday cake sticker">
+        </div>
+        <div class="c-el c-sticker c-sheep"   style="left:73.2%;top:39.1%;width:9%;z-index:5">
+          <img src="collage/sheep.png" alt="Shaun the Sheep">
+        </div>
+        <div class="c-el c-sticker c-cc"      style="left:77.6%;top:68.1%;width:18%;z-index:5">
+          <img src="collage/cc.png" alt="Camera Crumbs logo">
+        </div>
+        <!-- Crown sits on top of crown girl photo -->
+        <div class="c-el c-sticker c-crown-sticker" style="left:80.5%;top:-1.5%;width:7%;z-index:4">
+          <img src="collage/crown_sticker.png" alt="Crown sticker">
+        </div>
+
+        <!-- ─── LAYER 5 · Label images ─── -->
+        <div class="c-el c-sticker c-word-tiles" style="left:34.5%;top:71.6%;width:14%;z-index:5">
+          <img src="collage/word_tiles.png" alt="girls just wanna have fun">
+        </div>
+        <div class="c-el c-sticker c-cutie-lbl" style="left:14%;top:59.2%;width:8.4%;z-index:6">
+          <img src="collage/label_cutie.png" alt="cutie">
+        </div>
+        <div class="c-el c-sticker c-baddie-lbl" style="left:60.5%;top:86.7%;width:10.7%;z-index:6">
+          <img src="collage/label_baddie.png" alt="baddie">
+        </div>
+
+        <!-- ─── LAYER 6 · CSS Text elements ─── -->
+        <!-- KUKUMONROCKS title — Press Start 2P -->
+        <div class="c-el c-title" style="left:30.5%;top:7.5%;z-index:7">KUKUMONROCKS</div>
+
+        <!-- Pink "Clock it" label (not uploaded, CSS-made) -->
+        <div class="c-el c-lp c-clockit" style="left:15%;top:33%;z-index:7">Clock it</div>
+
+        <!-- Pink "???" label (not uploaded, CSS-made) -->
+        <div class="c-el c-lp c-qqq" style="left:90.6%;top:59%;z-index:7">???</div>
+
+        <!-- ─── Continue button floats at bottom centre ─── -->
+        <button class="btn btn--primary collage-btn" data-goto="quiz">Continue →</button>
+
+      </div><!-- /.collage-stage -->
+
+    </section>
+
+        <!-- ================= SECTION 4: PRANK YES/NO PAGE ================= -->
+    <section id="section-quiz" class="section" data-section="quiz">
+      <div class="section__content quiz-content">
+
+        <!-- Question -->
+        <h2 class="title quiz-question">Aren't I the best? 🥺</h2>
+
+        <!-- Button stage: No floats freely inside here; Yes stays put -->
+        <div class="quiz-stage" id="quizStage">
+          <!-- "No" — escapes cursor; becomes hidden after 7 attempts -->
+          <button id="quizNo"  class="btn quiz-btn quiz-btn--no">No 🙄</button>
+          <!-- "Yes" — always clickable, advances on click -->
+          <button id="quizYes" class="btn quiz-btn quiz-btn--yes" data-goto="letter">Yes 💖</button>
+        </div>
+
+        <!-- Playful escape message, updated each dodge -->
+        <p class="quiz-message" id="quizMessage">&nbsp;</p>
+
+        <!-- Final panel: appears after 7 failed attempts, replaces buttons -->
+        <div class="quiz-finale" id="quizFinale" hidden>
+          <p class="quiz-finale__label">Okay fine, you get to choose… kind of.</p>
+          <div class="quiz-finale__btns">
+            <button class="btn quiz-btn quiz-btn--finale" data-goto="letter">❤️ Of course, I love you!</button>
+            <button class="btn quiz-btn quiz-btn--finale quiz-btn--finale-soft" data-goto="letter">🌸 Yeah… there really isn't a "No" option.</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+        <!-- ================= SECTION 5: HANDWRITTEN LETTER ================= -->
+    <section id="section-letter" class="section" data-section="letter">
+      <div class="section__content">
+        <h2 class="title title--lathusca">A Little Letter For You ✉️</h2>
+
+        <div class="letter">
+          <p class="letter__text">
+            Dear Kuku, <br /><br />
+            I wish you a very happy birthday and guess what it's your sweet sixteen! Ur genuinely the sweetest person i know n I hope no one can take that spark of joy and life from you. I hope you cherish the things u like and let go of things that don't. Whatever keeps u the happiest. Also just letting u know that I'd vote for u to be president if i could. 😋 <br /><br />
+            Love, Tanya 🌸
+          </p>
+        </div>
+
+        <button class="btn btn--primary" data-goto="bye">See you! →</button>
+
+      </div>
+    </section>
+
+    <!-- ================= SECTION 6: GOODBYE ================= -->
+    <section id="section-bye" class="section" data-section="bye">
+      <div class="section__content bye-content">
+        <h2 class="title title--lathusca">buh bye! 🌸</h2>
+      </div>
+    </section>
+
+    </div>
+
+  <!-- ======================================================
+       NAVIGATION DOTS (optional, helps testing / shows flow)
+  ======================================================= -->
+  <nav class="nav-dots" id="navDots" aria-label="Section navigation">
+    <button class="nav-dots__dot" data-goto="gift" aria-label="Gift Box"></button>
+    <button class="nav-dots__dot" data-goto="bday" aria-label="Birthday Reveal"></button>
+    <button class="nav-dots__dot" data-goto="collage" aria-label="Photo Collage"></button>
+    <button class="nav-dots__dot" data-goto="quiz" aria-label="Yes No Page"></button>
+    <button class="nav-dots__dot" data-goto="letter" aria-label="Letter"></button>
+    <button class="nav-dots__dot" data-goto="bye" aria-label="Goodbye"></button>
+  </nav>
+
+  <script src="script.js"></script>
+  <!-- Confetti burst — lives on body so position:fixed is never clipped by a parent transform -->
+  <div class="burst-stage" id="burstStage" aria-hidden="true"></div>
+</body>
+</html>
